@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chroma Grid</title>
+<meta name="description" content="Chroma Grid: a block puzzle with a colorful twist. Fill lines, match colors, collect crystals across hundreds of levels.">
+<meta name="theme-color" content="#14112b">
+<link rel="icon" href="icon.png">
+<style>
+  /* Layout: one centered column; hero, screenshots in a row that scrolls on phones, features, footer. */
+  :root {
+    --bg: #14112b; --panel: #221d45; --fg: #f4f1ff; --muted: #b3acd9;
+    --mint: #7ee8c3; --gold: #ffd76a; --cyan: #36c9f0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  main {
+    max-width: 960px; margin: 0 auto;
+    padding-block: 48px 32px;
+    padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right));
+    display: grid; gap: 56px;
+  }
+  .hero { display: grid; justify-items: center; text-align: center; gap: 14px; }
+  .hero img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 40px rgba(54, 201, 240, .35); }
+  h1 { margin: 6px 0 0; font-size: clamp(40px, 8vw, 64px); line-height: 1.05; letter-spacing: -0.5px; text-wrap: balance; }
+  .tag { margin: 0; color: var(--mint); font-weight: 700; font-size: 20px; }
+  .soon {
+    margin-top: 8px; padding: 10px 20px; border-radius: 999px; background: var(--panel);
+    color: var(--gold); font-weight: 700; font-size: 15px; letter-spacing: .4px;
+  }
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+  .shots img {
+    flex: 0 0 auto; width: min(280px, 72vw); max-width: 100%; aspect-ratio: 9 / 16; height: auto;
+    border-radius: 22px; scroll-snap-align: center; background: var(--panel);
+  }
+  @media (min-width: 900px) { .shots { justify-content: center; overflow: visible; } }
+  .features { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 640px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .feature { background: var(--panel); border-radius: 20px; padding: 22px; min-width: 0; }
+  .feature h2 { margin: 0 0 6px; font-size: 20px; }
+  .feature p { margin: 0; color: var(--muted); }
+  footer {
+    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: center;
+    color: var(--muted); font-size: 15px; border-top: 1px solid #2f2866; padding-top: 24px;
+  }
+  a { color: var(--cyan); }
+  a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="icon.png" alt="Chroma Grid app icon: a 3×3 grid of colorful blocks">
+    <h1>Chroma Grid</h1>
+    <p class="tag">Block puzzle with a colorful twist</p>
+    <div class="soon">Coming soon to Google Play and the App Store</div>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="shot-chroma.jpg" alt="A one-color line bursting with the word CHROMA" loading="lazy">
+    <img src="shot-level.jpg" alt="A level with crystals to collect" loading="lazy">
+    <img src="shot-themes.jpg" alt="The block themes screen" loading="lazy">
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h2>CHROMA lines</h2>
+      <p>Fill a row or column to clear it. Make it all one color for a CHROMA bonus, and three of those earn a Prism that clears a whole row and column.</p>
+    </div>
+    <div class="feature">
+      <h2>Hundreds of levels</h2>
+      <p>Collect crystals, make CHROMAs and clear lines within a set number of moves. Earn up to three stars on each level.</p>
+    </div>
+    <div class="feature">
+      <h2>A new puzzle every day</h2>
+      <p>The Daily Challenge gives everyone the same pieces and a fresh goal. Keep your streak going.</p>
+    </div>
+    <div class="feature">
+      <h2>Seven block themes</h2>
+      <p>Ocean bubbles, neon glow, cut gems and more, including a color-blind friendly Symbols theme.</p>
+    </div>
+  </section>
+
+  <footer>
+    <a href="privacy-policy.html">Privacy policy</a>
+    <span>© 2026 SR Games</span>
+  </footer>
+</main>
+</body>
+</html>
